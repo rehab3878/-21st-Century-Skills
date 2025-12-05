@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة مؤرخ المستقبل | تدريب المعلمين</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- إعدادات المتغيرات والألوان --- */
+        :root {
+            --primary-color: #2c3e50; /* أزرق داكن رصين */
+            --accent-color: #c0392b; /* أحمر قرميدي للتاريخ */
+            --bg-light: #f4f6f7;
+            --text-dark: #333;
+            --white: #ffffff;
+            --shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        /* --- التنسيقات العامة --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* --- القائمة العلوية --- */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow);
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 20px;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 700;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #bdc3c7;
+        }
+
+        /* --- الصفحة الرئيسية (Hero Section) --- */
+        .hero {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://source.unsplash.com/1600x900/?history,library');
+            background-size: cover;
+            background-position: center;
+            height: 80vh;
+            color: var(--white);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 10px 25px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: transform 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            background-color: #a93226;
+        }
+
+        /* --- الأقسام العامة --- */
+        section {
+            padding: 60px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2rem;
+            color: var(--primary-color);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+            margin: 10px auto;
+        }
+
+        /* --- وحدات التعلم --- */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 0 20px;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+            border-top: 5px solid var(--accent-color);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        /* --- مقاطع الفيديو --- */
+        .video-wrapper {
+            background: #000;
+            height: 200px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            border-radius: 8px;
+        }
+
+        /* --- الاختبارات --- */
+        .quiz-container {
+            background: var(--white);
+            max-width: 800px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .question {
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 20px;
+        }
+
+        .options label {
+            display: block;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+        /* --- الاتصال --- */
+        .contact-form {
+            max-width: 600px;
+            margin: auto;
+            background: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        footer {
+            background: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+
+        /* للتجاوب مع الجوال */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">مؤرخ المستقبل</div>
+            <nav>
+                <ul>
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#units">وحدات التعلم</a></li>
+                    <li><a href="#videos">فيديو</a></li>
+                    <li><a href="#quiz">الاختبارات</a></li>
+                    <li><a href="#contact">اتصل بنا</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home" class="hero">
+        <h1>تدريب معلمي التاريخ لمهارات القرن 21</h1>
+        <p>منصة تفاعلية تهدف إلى دمج التفكير الناقد والتحليل الرقمي في تدريس التاريخ.</p>
+        <a href="#units" class="btn">ابدأ التعلم الآن</a>
+    </section>
+
+    <section id="units">
+        <div class="container" style="display: block;">
+            <h2 class="section-title">وحدات التعلم</h2>
+            <div class="grid-container">
+                <div class="card">
+                    <h3>الوحدة الأولى: التفكير الناقد</h3>
+                    <p>كيفية تعليم الطلاب تحليل المصادر التاريخية الأولية والثانوية والتمييز بين الحقيقة والرأي.</p>
+                </div>
+                <div class="card">
+                    <h3>الوحدة الثانية: التاريخ الرقمي</h3>
+                    <p>استخدام الخرائط التفاعلية والأرشيف الرقمي لإنشاء تجربة تعليمية غامرة.</p>
+                </div>
+                <div class="card">
+                    <h3>الوحدة الثالثة: حل المشكلات</h3>
+                    <p>دراسة الأزمات التاريخية واستنباط حلول إبداعية وتطبيقها على الواقع المعاصر.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="videos" style="background-color: #e9ecef;">
+        <div class="container" style="display: block;">
+            <h2 class="section-title">مكتبة الفيديو</h2>
+            <div class="grid-container">
+                <div class="card">
+                    <div class="video-wrapper">
+                        <span>فيديو: طرق التدريس الحديثة</span>
+                    </div>
+                    <h4>أدوات المؤرخ الرقمي</h4>
+                </div>
+                <div class="card">
+                    <div class="video-wrapper">
+                        <span>فيديو: التفكير التاريخي</span>
+                    </div>
+                    <h4>تنمية مهارة التعاطف التاريخي</h4>
+                </div>
+                <div class="card">
+                    <div class="video-wrapper">
+                        <span>فيديو: ورشة عمل</span>
+                    </div>
+                    <h4>استخدام التكنولوجيا في الفصل</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quiz">
+        <h2 class="section-title">اختبار المهارات</h2>
+        <div class="quiz-container">
+            <form id="quizForm" onsubmit="return checkQuiz(event)">
+                <div class="question">
+                    <h4>1. أي مما يلي يعتبر من مهارات القرن الحادي والعشرين الأساسية لمعلم التاريخ؟</h4>
+                    <div class="options">
+                        <label><input type="radio" name="q1" value="wrong"> الحفظ والتلقين.</label>
+                        <label><input type="radio" name="q1" value="correct"> التفكير الناقد ومحو الأمية الرقمية.</label>
+                        <label><input type="radio" name="q1" value="wrong"> الاعتماد الكلي على الكتاب المدرسي فقط.</label>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <h4>2. ما الهدف من استخدام "الأرشيف الرقمي" في حصة التاريخ؟</h4>
+                    <div class="options">
+                        <label><input type="radio" name="q2" value="wrong"> إضاعة الوقت.</label>
+                        <label><input type="radio" name="q2" value="correct"> الوصول لمصادر أولية وتعزيز مهارة البحث.</label>
+                        <label><input type="radio" name="q2" value="wrong"> استبدال المعلم بالكمبيوتر.</label>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn">إرسال الإجابات</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="contact" style="background-color: var(--primary-color); color: white;">
+        <h2 class="section-title" style="color: white;">تواصل معنا</h2>
+        <div class="contact-form">
+            <form>
+                <div class="form-group">
+                    <label style="color: #333;">الاسم:</label>
+                    <input type="text" placeholder="اكتب اسمك هنا">
+                </div>
+                <div class="form-group">
+                    <label style="color: #333;">البريد الإلكتروني:</label>
+                    <input type="email" placeholder="email@example.com">
+                </div>
+                <div class="form-group">
+                    <label style="color: #333;">الرسالة:</label>
+                    <textarea rows="5" placeholder="اكتب استفسارك أو اقتراحك"></textarea>
+                </div>
+                <button type="button" class="btn" onclick="alert('تم إرسال رسالتك بنجاح!')">إرسال</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2023 - منصة مؤرخ المستقبل</p>
+    </footer>
+
+    <script>
+        function checkQuiz(event) {
+            event.preventDefault(); // منع إعادة تحميل الصفحة
+            let score = 0;
+            const q1 = document.querySelector('input[name="q1"]:checked');
+            const q2 = document.querySelector('input[name="q2"]:checked');
+
+            if (q1 && q1.value === "correct") score++;
+            if (q2 && q2.value === "correct") score++;
+
+            alert("نتيجتك هي: " + score + " من 2\n" + (score === 2 ? "أحسنت! أنت معلم متميز." : "حاول مرة أخرى لمراجعة المفاهيم."));
+        }
+    </script>
+</body>
+</html>
